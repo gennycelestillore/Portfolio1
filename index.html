@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #333;
+            --accent: #667eea;
+            --subtext: #555;
+            --card-bg: #f8f9fa;
+        }
+
+        /* DARK MODE VARIABLES */
+        .dark {
+            --bg: #0e0e16;
+            --text: #e5e5e5;
+            --subtext: #bbbbbb;
+            --accent: #8b67f6;
+            --card-bg: #1a1a24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(var(--bg), 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        #mode-toggle {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 5% 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* HOME SECTION */
+        #home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .dark #home {
+            background: linear-gradient(135deg, #3b2c85 0%, #6128a1 100%);
+        }
+
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            gap: 3rem;
+        }
+
+        .featured-image {
+            width: 40%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 3/4;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            transition: 0.3s ease;
+            animation: floatUpDown 4s ease-in-out infinite;
+        }
+
+        @keyframes floatUpDown {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .image::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 32px;
+            background: linear-gradient(
+                120deg,
+                #ffffff,
+                #8ab4ff,
+                #6a5bff,
+                #300060,
+                #ffffff
+            );
+            background-size: 300% 300%;
+            filter: blur(8px);
+            z-index: -1;
+            animation: lightningGlow 3s linear infinite;
+        }
+
+        .dark .image::before {
+            filter: blur(10px) brightness(1.8);
+        }
+
+        @keyframes lightningGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .image::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 35px;
+            pointer-events: none;
+            z-index: 3;
+            background:
+                radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 60%) top left,
+                radial-gradient(circle, #a787ff 0%, transparent 60%) top right,
+                radial-gradient(circle, #c084fc 0%, transparent 60%) bottom left,
+                radial-gradient(circle, #ffffff 0%, transparent 60%) bottom right;
+            background-size: 25px 25px;
+            background-repeat: no-repeat;
+            animation: sparkFlicker 0.8s infinite alternate ease-in-out;
+        }
+
+        @keyframes sparkFlicker {
+            0% { opacity: 0.4; filter: blur(2px) brightness(1.4); }
+            50% { opacity: 1; filter: blur(3px) brightness(2); }
+            100% { opacity: 0.5; filter: blur(2px) brightness(1.3); }
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            width: 50%;
+            text-align: left;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s 0.3s forwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            animation: fadeInUp 1s 0.6s forwards;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ABOUT */
+        #about {
+            background: var(--bg);
+        }
+
+        .about-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--subtext);
+        }
+
+        /* PROJECTS */
+        #projects {
+            background: var(--bg);
+        }
+
+        .projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.projects-container h2 {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 3rem;
+}
+
+/* Center the cards and allow wrapping */
+.projects-grid {
+    display: flex;
+    justify-content: center;   /* center all cards horizontally */
+    gap: 2rem;                 /* spacing between cards */
+    flex-wrap: wrap;            /* wrap on smaller screens */
+}
+
+/* Each project card */
+.project-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 1.5rem;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;        /* center content horizontally */
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* Image inside project card */
+.project-card .image {
+    width: 100%;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ensures image fills container without distortion */
+    display: block;
+}
+
+.project-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+}
+
+.project-card p {
+    color: var(--subtext);
+    font-size: 0.95rem;
+}
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .home-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .featured-image {
+                width: 70%;
+            }
+
+            .hero-content {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            section {
+                padding: 5rem 5% 3rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+<div class="butterfly-container"></div>
+
+<nav>
+    <div class="logo">Portfolio</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li id="mode-toggle">🌙</li>
+    </ul>
+</nav>
+
+<section id="home">
+    <div class="home-container">
+
+        <div class="featured-image">
+            <div class="image">
+                <img src="genycel.pnj.jpg" alt="Gennycel">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Hi, I'm Gennycel Estillore</h1>
+            <p>IS STUDENT</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="about">
+    <div class="about-content">
+        <h2>About Me</h2>
+        <p>I’m an Information Systems student passionate about using technology to solve real-world problems and improve business processes. I enjoy analyzing how systems work and finding ways to make them more efficient, user-friendly, and effective.
+
+My journey in the IS field has helped me develop skills in system analysis, database management, documentation, and basic software development. I love working on projects that combine both technical and analytical thinking—whether it's designing system workflows, creating simple applications, or improving data organization.</p>
+        <p>My journey in web development started several years ago, and I've been continuously learning and growing ever since. I specialize in front-end development and enjoy working on projects that challenge me to think creatively.</p>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="projects-container">
+        <h2>My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="image">
+                    <img src="estillore.pnj.jpg" alt="Project 1">
+                </div>
+                <h3>Arduino Project Expo</h3>
+                <p>A hands-on Arduino project demonstrating creative electronic circuits and sensor-based automation. Showcased problem-solving skills and practical hardware programming.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="image">
+                    <img src="gennycel.pnj.jpg" alt="Project 2">
+                </div>
+                <h3>Water Level System</h3>
+                <p>An automated water level monitoring system using sensors to prevent overflow or dry runs. Focused on IoT integration and real-time alerts.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="image">
+                    <img src="project.pnj.jpg" alt="Project 3">
+                </div>
+                <h3>CRM Software UI Dashboard</h3>
+                <p>A user-friendly dashboard design for Customer Relationship Management software, highlighting data visualization, responsive layout, and intuitive interface design.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="contact">
+    <div class="contact-content">
+        <h2>Get In Touch</h2>
+        <p>I'd love to hear from you! Feel free to reach out for collaborations or just a friendly chat.</p>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:gennycelestillore2@gmail.com">gennycelestillore2@gmail.com</a>
+            </div>
+
+            <div class="contact-item">
+                <strong>LinkedIn</strong>
+                <a href="#">linkedin.com/in/yourname</a>
+            </div>
+
+            <div class="contact-item">
+                <strong>Phone Number</strong>
+                <a href="#">0912 ikaw bahala sa pito</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href'))
+                .scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // Intersection observer for project cards
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // Dark/light mode
+    const toggleBtn = document.getElementById("mode-toggle");
+    const body = document.body;
+
+    if (localStorage.getItem("mode") === "dark") {
+        body.classList.add("dark");
+        toggleBtn.textContent = "☀️";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        body.classList.toggle("dark");
+
+        if (body.classList.contains("dark")) {
+            toggleBtn.textContent = "☀️";
+            localStorage.setItem("mode", "dark");
+        } else {
+            toggleBtn.textContent = "🌙";
+            localStorage.setItem("mode", "light");
+        }
+    });
+
+
+</script>
+
+</body>
+</html>
